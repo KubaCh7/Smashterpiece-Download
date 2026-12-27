@@ -1,0 +1,20 @@
+# Runs the published Windows zip on a real Apple Silicon Mac (GitHub runner) through Wine + D3DMetal.
+name: mac-test
+on:
+  push:
+    branches: [mac-test]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash mac-test/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result
+          path: out
+          retention-days: 7

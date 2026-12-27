@@ -15,7 +15,7 @@ Wszystkie wersje: [Releases](https://github.com/KubaCh7/Smashterpiece-Download/r
 3. Plik nie jest podpisany cyfrowo, więc Windows może pokazać „System Windows ochronił ten komputer”. Kliknij **Więcej informacji → Uruchom mimo to**.
 4. Jeśli pojawi się błąd o brakujących bibliotekach (DLL), uruchom `Engine\Extras\Redist\en-us\vc_redist.x64.exe` z rozpakowanego folderu.
 
-Gra działa tylko na Windowsie. Na macOS i Linuksie się nie uruchomi. Można grać na klawiaturze, padzie albo kierownicy (DirectInput).
+Gra jest zrobiona na Windowsa. Na Macu z chipem Apple można spróbować przez CrossOver, to eksperyment: [instrukcja](MAC.md). Można grać na klawiaturze, padzie albo kierownicy (DirectInput).
 
 ## English
 

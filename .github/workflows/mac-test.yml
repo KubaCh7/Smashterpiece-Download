@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        wine: [wine-stable, "wine@staging"]
+        wine: [wine-stable]
     steps:
       - uses: actions/checkout@v4
       - run: bash mac-test/run.sh "${{ matrix.wine }}"

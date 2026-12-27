@@ -2,10 +2,9 @@
 # run.sh <wine cask>: DirectX 11 through DXMT (D3DMetal refuses the runner's virtual GPU).
 mkdir -p out; OUT="$PWD/out"; CASK=$1
 {
-sw_vers -productVersion
+echo "@@@START"; sw_vers -productVersion
 brew tap gcenx/wine; ls "$(brew --repo gcenx/wine)/Casks"*
 brew install --cask "gcenx/wine/$CASK" 2>&1 | tail -4 
-[ -n "$(ls -d /Applications/Wine*.app 2>/dev/null)" ] || brew install --cask "${CASK/wine-/wine@}" 2>&1 | tail -4
 APP="$(ls -d /Applications/Wine*.app | head -1)"; xattr -dr com.apple.quarantine "$APP"
 WINE="$(find "$APP" \( -name wine64 -o -name wine \) -path '*bin*' -type f | head -1)"
 echo "wine: $WINE"; "$WINE" --version || exit 0

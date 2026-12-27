@@ -3,9 +3,19 @@
 mkdir -p out; OUT="$PWD/out"; CASK=$1
 {
 echo "@@@START"; sw_vers -productVersion
-brew tap gcenx/wine; ls "$(brew --repo gcenx/wine)/Casks"*
-brew install --cask "gcenx/wine/$CASK" 2>&1 | tail -1
-APP="$(ls -d /Applications/Wine*.app | head -1)"; xattr -dr com.apple.quarantine "$APP"
+mkdir w
+if [ "$CASK" = winecx ]; then
+	gh release list -R Gcenx/winecx -L 3; gh release download -R Gcenx/winecx -D w -p "*osx64*.tar.xz" || gh release view -R Gcenx/winecx --json assets --jq '.assets[].name'
+else
+	T=$(gh release list -R Sikarugir-App/Engines -L 1 --json tagName --jq '.[0].tagName'); gh release view "$T" -R Sikarugir-App/Engines --json assets --jq '.assets[].name'
+	E=$(gh release view "$T" -R Sikarugir-App/Engines --json assets --jq '.assets[].name' | grep WS12WineSikarugir | sort -V | tail -1)
+	gh release download "$T" -R Sikarugir-App/Engines -D w -p "$E"
+	T=$(gh release list -R Sikarugir-App/Wrapper -L 1 --json tagName --jq '.[0].tagName'); gh release view "$T" -R Sikarugir-App/Wrapper --json assets --jq '.assets[].name'
+	gh release download "$T" -R Sikarugir-App/Wrapper -D w -p "Template*.tar.xz"
+fi
+(cd w; for t in *.tar.*; do tar xf "$t"; done; ls)
+F="$(find "$PWD/w" -type d -name Frameworks | head -1)"; [ -n "$F" ] && export DYLD_FALLBACK_LIBRARY_PATH="$F:$F/moltenvk:/usr/lib"
+APP="$PWD/w"; xattr -dr com.apple.quarantine "$APP"
 WINE="$(find "$APP" \( -name wine64 -o -name wine \) -path '*bin*' -type f | head -1)"
 echo "wine: $WINE"; "$WINE" --version || exit 0
 ROOT="$(dirname "$(dirname "$WINE")")"
@@ -24,7 +34,7 @@ cp -v "$D"/winemetal.dll "$WINEPREFIX/drive_c/windows/system32/"
 pid=$!
 for i in $(seq 1 360); do
 	sleep 1
-	[ $((i % 40)) = 0 ] && screencapture -x -t jpg "$OUT/shot_$i.jpg"
+	[ $((i % 20)) = 0 ] && screencapture -x -t jpg "$OUT/shot_$i.jpg"
 	kill -0 $pid 2>/dev/null || { wait $pid; echo "exited after $i s, code $?"; break; }
 done
 ps aux | grep -i smasht | grep -v grep | cut -c1-120
